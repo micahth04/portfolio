@@ -4,6 +4,6 @@ import { site } from '../site.config';
 
 <section class="about" id="about">
   <p class="section-head">About</p>
-  {site.about.map((paragraph) => <p set:html={paragraph} />)}
+  {site.about.map((paragraph) => <p>{paragraph}</p>)}
   <p><a href={site.resumeUrl}>Résumé available on request.</a></p>
 </section>

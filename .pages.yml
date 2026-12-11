@@ -1,0 +1,69 @@
+components:
+  webLink:
+    type: string
+    pattern:
+      regex: '^https?://[^/\s?#]+[^\s]*$'
+      message: Enter a full web address beginning with https:// or http://.
+
+content:
+  - name: profile
+    label: Homepage
+    type: file
+    path: src/data/profile.json
+    fields:
+      - { name: name, label: Display name, type: string, required: true }
+      - { name: title, label: Browser tab title, type: string, required: true }
+      - { name: tagline, label: Main headline, type: string, required: true }
+      - name: outletsLine
+        label: Introduction
+        type: text
+        required: true
+        description: Put asterisks around words to italicize them.
+      - name: about
+        label: Biography paragraphs
+        type: text
+        list: { min: 1 }
+        required: true
+      - { name: location, label: Location, type: string, required: true }
+      - name: contact
+        label: Contact details
+        type: object
+        required: true
+        fields:
+          - name: email
+            label: Email address
+            type: string
+            required: true
+            pattern: '^[^@\s:]+@[^@\s]+\.[^@\s]+$'
+          - { name: signal, label: Signal link, component: webLink, required: true }
+          - { name: bluesky, label: Bluesky profile, component: webLink, required: true }
+
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: '{primary}.md'
+    view:
+      primary: headline
+      fields: [headline, outlet, date, draft]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: headline, label: Headline, type: string, required: true }
+      - { name: url, label: Original article link, component: webLink, required: true }
+      - { name: outlet, label: Publication, type: string, required: true }
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - { name: excerpt, label: Summary, type: text, required: true }
+      - name: featured
+        label: Feature in Selected work
+        type: boolean
+        default: false
+        description: The three newest featured articles appear in Selected work.
+      - name: draft
+        label: Hide from the portfolio
+        type: boolean
+        default: false
+      - { name: archiveUrl, label: Wayback Machine link, component: webLink }

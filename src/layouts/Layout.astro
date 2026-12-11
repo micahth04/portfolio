@@ -33,7 +33,7 @@ const personSchema = {
     rel="stylesheet"
   />
 
-  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema).replace(/</g, '\\u003c')} />
 
   <!--
     Cloudflare Web Analytics — paste the beacon script from the Cloudflare
